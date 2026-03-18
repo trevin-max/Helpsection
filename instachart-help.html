@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InstaChart | Help Center</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ic-teal: #2b7a9e;
+      --ic-teal-dark: #1d5f7a;
+      --ic-teal-light: #e8f4f9;
+      --ic-teal-mid: #4a9bbe;
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --border: #e2e8ed;
+      --text: #1a2733;
+      --muted: #5a7080;
+      --subtle: #8fa4b0;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #1d5f7a 0%, #2b7a9e 50%, #3a8fb5 100%);
+      padding: 2.5rem 2rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: 30%;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .logo-wrap {
+      display: inline-flex;
+      background: #fff;
+      border-radius: 10px;
+      padding: 8px 14px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    }
+    .logo-text {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      color: var(--ic-teal);
+      letter-spacing: 0.04em;
+    }
+    .logo-text .boxed {
+      border: 2px solid var(--ic-teal);
+      padding: 0 4px;
+      margin-left: 1px;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .search-wrap {
+      position: relative;
+      max-width: 560px;
+      z-index: 1;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 13px 16px 13px 44px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255,255,255,0.95);
+      color: var(--text);
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    }
+    .search-wrap input:focus { outline: 2px solid var(--ic-teal-mid); }
+    .search-wrap input::placeholder { color: var(--subtle); }
+
+    .quick-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .qtag {
+      font-size: 12px;
+      padding: 5px 13px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.9);
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.25);
+      transition: background 0.15s;
+    }
+    .qtag:hover { background: rgba(255,255,255,0.25); }
+
+    /* TABS */
+    .tabs-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      gap: 0;
+    }
+    .tab {
+      padding: 14px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .tab:hover { color: var(--ic-teal); }
+    .tab.active { color: var(--ic-teal); border-bottom-color: var(--ic-teal); }
+
+    /* CONTENT PANELS */
+    .panel { display: none; padding: 2rem; max-width: 900px; margin: 0 auto; }
+    .panel.active { display: block; }
+
+    /* VIDEOS */
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-bottom: 1rem;
+    }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .video-card:hover {
+      border-color: var(--ic-teal);
+      box-shadow: 0 4px 16px rgba(43,122,158,0.12);
+    }
+    .video-thumb {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #1d5f7a, #2b7a9e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .play-btn {
+      width: 46px;
+      height: 46px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .play-btn svg { margin-left: 3px; }
+    .vid-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.95);
+      padding: 3px 9px;
+      border-radius: 5px;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .video-info { padding: 14px 16px; }
+    .video-info h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+      line-height: 1.4;
+    }
+    .video-info p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .video-dur {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--ic-teal);
+      background: var(--ic-teal-light);
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+
+    /* TALKING POINTS */
+    .talking-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .talking-card h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .talk-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .talk-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .talk-dot {
+      width: 8px;
+      height: 8px;
+      min-width: 8px;
+      background: var(--ic-teal);
+      border-radius: 50%;
+      margin-top: 6px;
+    }
+    .talk-quote {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .talk-note {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* CLIENT STEPS */
+    .steps-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .steps-card h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+    .step-row {
+      display: flex;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+    }
+    .step-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      background: var(--ic-teal);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .step-text h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+    .step-text p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .step-result {
+      background: #edf7f0;
+      border-left: 3px solid #4caf50;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-top: 10px;
+    }
+    .step-result h4 { font-size: 13px; font-weight: 600; color: #2e7d42; margin-bottom: 2px; }
+    .step-result p { font-size: 12px; color: #4a8a5a; line-height: 1.5; }
+
+    /* FAQ PANEL */
+    .faq-search-wrap {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+    .faq-search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--subtle);
+    }
+    .faq-search-wrap input {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .faq-search-wrap input:focus { outline: 2px solid var(--ic-teal); }
+    .faq-upload-note {
+      font-size: 12px;
+      color: var(--subtle);
+      margin-bottom: 1.25rem;
+      padding: 10px 14px;
+      background: var(--ic-teal-light);
+      border-radius: 8px;
+      border: 1px solid rgba(43,122,158,0.15);
+    }
+    .faq-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+    }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 14px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'DM Sans', sans-serif;
+      transition: color 0.15s;
+    }
+    .faq-q:hover { color: var(--ic-teal); }
+    .faq-chevron {
+      font-size: 18px;
+      color: var(--subtle);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .faq-chevron.open { transform: rotate(180deg); color: var(--ic-teal); }
+    .faq-a {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+      padding: 0 18px 14px;
+      display: none;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .faq-a.open { display: block; }
+
+    /* SUPPORT BAR */
+    .support-bar {
+      background: linear-gradient(135deg, #1d5f7a, #2b7a9e);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+    .support-text h3 { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 3px; }
+    .support-text p { font-size: 13px; color: rgba(255,255,255,0.65); }
+    .support-btn {
+      background: #fff;
+      color: var(--ic-teal-dark);
+      border: none;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+    .support-btn:hover { background: var(--ic-teal-light); }
+
+    @media (max-width: 600px) {
+      .hero { padding: 1.75rem 1.25rem 1.5rem; }
+      .panel { padding: 1.25rem; }
+      .tabs-bar { padding: 0 1rem; overflow-x: auto; }
+      .video-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="logo-wrap">
+      <span class="logo-text">INSTA<span class="boxed">CHART</span></span>
+    </div>
+    <h1>How can we help?</h1>
+    <p>Guides, videos, and answers for your team.</p>
+    <div class="search-wrap">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="4.5" stroke="#8fa4b0" stroke-width="1.4"/><path d="M10.5 10.5l3 3" stroke="#8fa4b0" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <input type="text" placeholder="Search help articles..." id="heroSearch" oninput="handleHeroSearch(this.value)" />
+    </div>
+    <div class="quick-tags">
+      <span class="qtag" onclick="goFaqSearch('getting started')">Getting started</span>
+      <span class="qtag" onclick="goFaqSearch('requesting records')">Requesting records</span>
+      <span class="qtag" onclick="goFaqSearch('client sharing')">Client sharing</span>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs-bar">
+    <div class="tab active" onclick="switchTab('videos')">Video Tutorials</div>
+    <div class="tab" onclick="switchTab('client')">Client Guide</div>
+    <div class="tab" onclick="switchTab('faq')">FAQs</div>
+  </div>
+
+  <!-- PANEL: VIDEOS -->
+  <div class="panel active" id="panel-videos">
+    <div class="section-label">Start here</div>
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-thumb">
+          <span class="vid-badge">Video 1</span>
+          <div class="play-btn">
+            <svg width="14" height="16" viewBox="0 0 14 16" fill="none"><polygon points="1,1 13,8 1,15" fill="#2b7a9e"/></svg>
+          </div>
+        </div>
+        <div class="video-info">
+          <h3>Why we built InstaChart</h3>
+          <p>An overview of the platform and the problem we're solving for law firms.</p>
+          <span class="video-dur">2 min</span>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb">
+          <span class="vid-badge">Video 2</span>
+          <div class="play-btn">
+            <svg width="14" height="16" viewBox="0 0 14 16" fill="none"><polygon points="1,1 13,8 1,15" fill="#2b7a9e"/></svg>
+          </div>
+        </div>
+        <div class="video-info">
+          <h3>How to request medical records</h3>
+          <p>Step-by-step walkthrough of submitting a request and downloading records from your dashboard.</p>
+          <span class="video-dur">3 min</span>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb">
+          <span class="vid-badge">Video 3</span>
+          <div class="play-btn">
+            <svg width="14" height="16" viewBox="0 0 14 16" fill="none"><polygon points="1,1 13,8 1,15" fill="#2b7a9e"/></svg>
+          </div>
+        </div>
+        <div class="video-info">
+          <h3>Guiding your client through the process</h3>
+          <p>How to walk your client through sharing their records from their patient portal.</p>
+          <span class="video-dur">3 min</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="support-bar">
+      <div class="support-text">
+        <h3>Still have questions?</h3>
+        <p>Book a 1-on-1 session and we'll walk through it together.</p>
+      </div>
+      <button class="support-btn" onclick="window.open('https://calendar.google.com/calendar/appointments/schedules/AcZssZ2cK1lnnlXRywtJBojgkVxAZHZEpsz-oe5ymDOOR7upsreL4hpa_UNe0kIkJ1UqkkQK8VhoOsGj','_blank')">Book a help session</button>
+    </div>
+  </div>
+
+  <!-- PANEL: CLIENT GUIDE -->
+  <div class="panel" id="panel-client">
+    <div class="section-label">What your client experiences</div>
+    <div class="steps-card">
+      <h2>The 3-step process your client follows</h2>
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <h4>Email from your firm</h4>
+          <p>They receive an email asking them to share their medical records.</p>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <h4>Click to share</h4>
+          <p>They click "Share Record" and are taken to their hospital's patient portal login.</p>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <h4>Login & allow access</h4>
+          <p>They log in with their hospital credentials, then click "Allow Access."</p>
+        </div>
+      </div>
+      <div class="step-result">
+        <h4>✓ Done — records sent</h4>
+        <p>Their records are instantly transferred to your InstaChart dashboard and ready to download.</p>
+      </div>
+    </div>
+
+    <div class="section-label">How to explain InstaChart to your clients</div>
+    <div class="talking-card">
+      <h2>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 3a1 1 0 011-1h10a1 1 0 011 1v7a1 1 0 01-1 1H9l-3 2v-2H3a1 1 0 01-1-1V3z" stroke="#2b7a9e" stroke-width="1.3" fill="none"/></svg>
+        Suggested language
+      </h2>
+      <div class="talk-item">
+        <div class="talk-dot"></div>
+        <div>
+          <div class="talk-quote">"Hello, we just need a little bit of cooperation and we can get your records back today."</div>
+        </div>
+      </div>
+      <div class="talk-item">
+        <div class="talk-dot"></div>
+        <div>
+          <div class="talk-quote">"It's completely secure."</div>
+          <div class="talk-note">They're logging into their own hospital portal — not sharing passwords with anyone.</div>
+        </div>
+      </div>
+      <div class="talk-item">
+        <div class="talk-dot"></div>
+        <div>
+          <div class="talk-quote">"It only takes 2 minutes."</div>
+          <div class="talk-note">Much faster than traditional medical record requests which can take much longer.</div>
+        </div>
+      </div>
+      <div class="talk-item">
+        <div class="talk-dot"></div>
+        <div>
+          <div class="talk-quote">"It helps your case move faster."</div>
+          <div class="talk-note">No more waiting for records means we can get to work on their case immediately.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="support-bar">
+      <div class="support-text">
+        <h3>Still have questions?</h3>
+        <p>Book a 1-on-1 session and we'll walk through it together.</p>
+      </div>
+      <button class="support-btn" onclick="window.open('https://calendar.google.com/calendar/appointments/schedules/AcZssZ2cK1lnnlXRywtJBojgkVxAZHZEpsz-oe5ymDOOR7upsreL4hpa_UNe0kIkJ1UqkkQK8VhoOsGj','_blank')">Book a help session</button>
+    </div>
+  </div>
+
+  <!-- PANEL: FAQ -->
+  <div class="panel" id="panel-faq">
+    <div class="faq-upload-note">
+      📋 This section is ready for your FAQs — questions and answers can be added or updated at any time.
+    </div>
+    <div class="faq-search-wrap">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="4.5" stroke="#8fa4b0" stroke-width="1.4"/><path d="M10.5 10.5l3 3" stroke="#8fa4b0" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <input type="text" placeholder="Search FAQs..." id="faqSearch" oninput="filterFaqs(this.value)" />
+    </div>
+
+    <div id="faq-list">
+      <div class="faq-card" data-keywords="getting started new begin">
+        <button class="faq-q" onclick="toggleFaq(this)">Getting started with InstaChart <span class="faq-chevron">&#8964;</span></button>
+        <div class="faq-a">Watch our tutorial videos to get familiar with the software — they cover everything from an overview of the platform to submitting your first request. If you still need help after watching, feel free to <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2cK1lnnlXRywtJBojgkVxAZHZEpsz-oe5ymDOOR7upsreL4hpa_UNe0kIkJ1UqkkQK8VhoOsGj" target="_blank" style="color: #2b7a9e; font-weight: 600;">book a 1-on-1 help session</a> and we'll walk through it with you.</div>
+      </div>
+      <div class="faq-card" data-keywords="requesting records how submit request">
+        <button class="faq-q" onclick="toggleFaq(this)">How do I request medical records? <span class="faq-chevron">&#8964;</span></button>
+        <div class="faq-a">Watch Video 2 in the Video Tutorials tab for a full step-by-step walkthrough of how to submit a request and download records from your dashboard. If you still need help, <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2cK1lnnlXRywtJBojgkVxAZHZEpsz-oe5ymDOOR7upsreL4hpa_UNe0kIkJ1UqkkQK8VhoOsGj" target="_blank" style="color: #2b7a9e; font-weight: 600;">book a help session</a> and we'll walk through it together.</div>
+      </div>
+      <div class="faq-card" data-keywords="client sharing guide help portal">
+        <button class="faq-q" onclick="toggleFaq(this)">How do I guide my client through sharing their records? <span class="faq-chevron">&#8964;</span></button>
+        <div class="faq-a">Watch Video 3 in the Video Tutorials tab to see exactly what your client experiences and how to walk them through the process. You can also visit the Client Guide tab for suggested talking points. If you'd like more personalized help, <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2cK1lnnlXRywtJBojgkVxAZHZEpsz-oe5ymDOOR7upsreL4hpa_UNe0kIkJ1UqkkQK8VhoOsGj" target="_blank" style="color: #2b7a9e; font-weight: 600;">book a help session</a>.</div>
+      </div>
+      <div class="faq-card" data-keywords="first request send new">
+        <button class="faq-q" onclick="toggleFaq(this)">How do I send my first record request? <span class="faq-chevron">&#8964;</span></button>
+        <div class="faq-a">Go to Clients, select "New Client", enter your client's information and the medical facility where they were treated, then click Create. Your client will receive an email to authorize access.</div>
+      </div>
+      <div class="faq-card" data-keywords="client share what portal">
+        <button class="faq-q" onclick="toggleFaq(this)">What does my client need to do? <span class="faq-chevron">&#8964;</span></button>
+        <div class="faq-a">They'll receive an email from your firm, click "Share Record", log in to their hospital's patient portal with their own credentials, and click "Allow Access." Records transfer instantly.</div>
+      </div>
+      <div class="faq-card" data-keywords="hospital system support ehr">
+        <button class="faq-q" onclick="toggleFaq(this)">Which hospital systems does InstaChart support? <span class="faq-chevron">&#8964;</span></button>
+        <div class="faq-a">InstaChart connects with most major EHR systems. If you're unsure whether a facility is supported, contact our support team and we'll check for you.</div>
+      </div>
+      <div class="faq-card" data-keywords="how long time fast receive records">
+        <button class="faq-q" onclick="toggleFaq(this)">How long does it take to receive records? <span class="faq-chevron">&#8964;</span></button>
+        <div class="faq-a">Once your client authorizes access, records are transferred to your dashboard — usually within minutes.</div>
+      </div>
+      <div class="faq-card" data-keywords="hipaa secure compliant privacy">
+        <button class="faq-q" onclick="toggleFaq(this)">Is InstaChart HIPAA compliant? <span class="faq-chevron">&#8964;</span></button>
+        <div class="faq-a">Yes. InstaChart is fully HIPAA compliant. Your client authorizes access through their own secure hospital portal — no passwords or sensitive credentials are ever shared with your firm or InstaChart.</div>
+      </div>
+      <div class="faq-card" data-keywords="add user invite team account settings">
+        <button class="faq-q" onclick="toggleFaq(this)">How do I add a new user to my firm's account? <span class="faq-chevron">&#8964;</span></button>
+        <div class="faq-a">Go to Settings &gt; Users and click "Invite User." Enter their email address and assign a role. They'll receive an invitation to set up their account.</div>
+      </div>
+      <div class="faq-card" data-keywords="password reset login forgot credentials">
+        <button class="faq-q" onclick="toggleFaq(this)">How do I reset my password? <span class="faq-chevron">&#8964;</span></button>
+        <div class="faq-a">Go to Settings and select "Change Password" to update your password at any time.</div>
+      </div>
+    </div>
+
+    <div class="support-bar">
+      <div class="support-text">
+        <h3>Still have questions?</h3>
+        <p>Book a 1-on-1 session and we'll walk through it together.</p>
+      </div>
+      <button class="support-btn" onclick="window.open('https://calendar.google.com/calendar/appointments/schedules/AcZssZ2cK1lnnlXRywtJBojgkVxAZHZEpsz-oe5ymDOOR7upsreL4hpa_UNe0kIkJ1UqkkQK8VhoOsGj','_blank')">Book a help session</button>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(name) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      document.getElementById('panel-' + name).classList.add('active');
+    }
+
+    function toggleFaq(btn) {
+      const answer = btn.nextElementSibling;
+      const chevron = btn.querySelector('.faq-chevron');
+      const isOpen = answer.classList.contains('open');
+      document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+      document.querySelectorAll('.faq-chevron').forEach(c => c.classList.remove('open'));
+      if (!isOpen) {
+        answer.classList.add('open');
+        chevron.classList.add('open');
+      }
+    }
+
+    function filterFaqs(val) {
+      const q = val.toLowerCase();
+      document.querySelectorAll('.faq-card').forEach(card => {
+        const text = (card.textContent + card.dataset.keywords).toLowerCase();
+        card.style.display = (!q || text.includes(q)) ? '' : 'none';
+      });
+    }
+
+    function handleHeroSearch(val) {
+      if (val.length > 1) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.tab')[2].classList.add('active');
+        document.getElementById('panel-faq').classList.add('active');
+        document.getElementById('faqSearch').value = val;
+        filterFaqs(val);
+      }
+    }
+
+    function goFaqSearch(term) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab')[2].classList.add('active');
+      document.getElementById('panel-faq').classList.add('active');
+      document.getElementById('faqSearch').value = term;
+      filterFaqs(term);
+      document.getElementById('heroSearch').value = term;
+    }
+  </script>
+</body>
+</html>
